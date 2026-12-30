@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081321">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FB Media">
+  <title>FB Media Downloader</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brandmark">↓</div>
+    <div><div class="eyebrow">PERSONAL MEDIA MANAGER</div><h1>FB Media Downloader</h1></div>
+    <button id="installHint" class="icon-btn" aria-label="Install instructions">ⓘ</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-label">YOUR MEDIA. ORGANised.</div>
+      <h2>Save and organise<br>your media.</h2>
+      <p>Keep photos and videos you own or are authorised to save in a private library on this iPhone.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab active" data-tab="home">Home</button>
+      <button class="tab" data-tab="library">Library <span id="countBadge">0</span></button>
+      <button class="tab" data-tab="links">Links</button>
+    </nav>
+
+    <section id="homePanel" class="panel">
+      <article class="card">
+        <div class="section-title"><span class="glyph">↗</span><div><h3>Add a media link</h3><p>Direct image or video file URL</p></div></div>
+        <label class="sr-only" for="urlInput">Media URL</label>
+        <input id="urlInput" type="url" inputmode="url" placeholder="https://example.com/video.mp4">
+        <button id="addLink" class="primary full">Add link to queue</button>
+        <p class="hint">Facebook post/share links can be saved as references. A post URL is not a direct media file and this app cannot extract protected Facebook media.</p>
+      </article>
+      <article class="card">
+        <div class="section-title"><span class="glyph">▣</span><div><h3>Import from iPhone</h3><p>Choose photos or videos you can access</p></div></div>
+        <input id="fileInput" class="hidden" type="file" accept="image/*,video/*" multiple>
+        <button id="chooseFiles" class="secondary full">Choose photos or videos</button>
+        <p class="hint">Files are stored in this browser's local app storage. Large videos may be limited by available iPhone storage.</p>
+      </article>
+      <article class="card">
+        <div class="section-title"><span class="glyph">⇩</span><div><h3>Quick actions</h3><p>Manage your saved items</p></div></div>
+        <div class="action-grid">
+          <button class="action" data-go="library"><b>▦</b><span>Open library</span></button>
+          <button class="action" data-go="links"><b>☷</b><span>View link queue</span></button>
+        </div>
+      </article>
+    </section>
+
+    <section id="libraryPanel" class="panel hidden">
+      <div class="panel-head"><div><h2>Media library</h2><p id="librarySub">Stored on this iPhone</p></div><button id="clearLibrary" class="text-btn">Clear all</button></div>
+      <div id="mediaGrid" class="media-grid"></div>
+      <div id="emptyLibrary" class="empty"><div>▧</div><b>No media saved yet</b><p>Import photos or videos from your iPhone to get started.</p></div>
+    </section>
+
+    <section id="linksPanel" class="panel hidden">
+      <div class="panel-head"><div><h2>Link queue</h2><p>Saved links and direct media downloads</p></div><button id="clearLinks" class="text-btn">Clear</button></div>
+      <article class="card compact">
+        <label for="batchInput">Add multiple links (one per line)</label>
+        <textarea id="batchInput" rows="4" placeholder="https://..."></textarea>
+        <button id="addBatch" class="secondary full">Add up to 20 links</button>
+      </article>
+      <div id="linkList" class="link-list"></div>
+      <div id="emptyLinks" class="empty"><div>↗</div><b>No links queued</b><p>Add a media URL or Facebook post reference.</p></div>
+    </section>
+
+    <aside class="notice">
+      <b>Facebook access limitation</b>
+      <p>This app does not log in to Facebook, scrape pages, use cookies, bypass privacy settings or defeat download restrictions. Only download media through an authorised direct file URL, or import your own/authorised files from the iPhone.</p>
+    </aside>
+  </main>
+  <footer>FB MEDIA DOWNLOADER <span>•</span> PRIVATE LOCAL LIBRARY</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="infoDialog">
+    <h3>Install on iPhone</h3>
+    <p>When this app is hosted on a secure HTTPS website, open it in Safari, tap Share, then choose <b>Add to Home Screen</b>.</p>
+    <p>Opening an HTML file from Files is not the same as installing a web app. Offline app features require the hosted version and service worker.</p>
+    <button id="closeInfo" class="primary full">Got it</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
